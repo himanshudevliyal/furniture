@@ -22,7 +22,7 @@ const stats = [
     value: 25,
     suffix: "Day",
     label: "Turnaround Time",
-    text: "From lease signing to move-in with a fully operational workspace.",
+    text: "From bare floor to move-in with a full operational workspace ready in 25 days.",
   },
 ];
 

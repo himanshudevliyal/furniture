@@ -291,3 +291,4 @@ export async function down({ context: queryInterface }) {
     { replacements: { slug: SLUG } },
   );
 }
+
