@@ -129,7 +129,7 @@ export default function Navbar() {
     >
       <div className="mx-auto flex h-[64px] w-full max-w-[1600px] items-center justify-between gap-4 px-5 md:h-[76px] md:px-10">
         {/* LEFT — hamburger (mobile/tablet) + logo */}
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="flex shrink-0 pt-2 pb-1 items-center gap-3">
 
           <Link
             href="/"
@@ -138,9 +138,9 @@ export default function Navbar() {
           >
             <Image
               width={1200}
-              height={284}
-              className="h-auto w-[200px] object-contain md:w-[260px]"
-              src="/logo-natraj.png"
+              height={329}
+              className="h-[50px] w-auto object-contain md:h-[66px]"
+              src="/logo-natraj-v3.png"
               alt="Natraj Office Furniture logo"
               priority
             />

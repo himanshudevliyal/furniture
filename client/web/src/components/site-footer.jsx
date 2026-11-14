@@ -239,11 +239,11 @@ export default function SiteFooter() {
 
           <div className="flex shrink-0 items-center">
             <Image
-              src="/logo-natraj-white-v2.png"
+              src="/logo-natraj-white-v3.png"
               alt="Natraj Furniture"
               width={1200}
-              height={284}
-              className="h-auto w-[210px] object-contain sm:w-[260px]"
+              height={329}
+              className="h-[56px] w-auto object-contain sm:h-[72px]"
             />
           </div>
 
