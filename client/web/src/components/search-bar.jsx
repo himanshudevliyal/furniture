@@ -104,7 +104,7 @@ export default function SearchBar({ open, onClose, categories = [] }) {
 
   const goToAllResults = () => {
     if (!query.trim()) return;
-    router.push(`/shop?q=${encodeURIComponent(query.trim())}`);
+    router.push(`/products?q=${encodeURIComponent(query.trim())}`);
     onClose();
   };
 
@@ -137,7 +137,7 @@ export default function SearchBar({ open, onClose, categories = [] }) {
         aria-label="Close search"
         tabIndex={-1}
         onClick={onClose}
-        className="fixed inset-0 top-[59px] z-[9998] cursor-default bg-black/40 animate-in fade-in-0 duration-300 md:top-[63px]"
+        className="fixed inset-0 top-[65px] z-[9998] cursor-default bg-black/40 animate-in fade-in-0 duration-300 md:top-[77px]"
       />
 
       {/* panel */}
@@ -240,7 +240,7 @@ export default function SearchBar({ open, onClose, categories = [] }) {
                       return (
                         <li key={product.id}>
                           <Link
-                            href={`/shop/${product.slug}`}
+                            href={`/products/${product.slug}`}
                             onClick={onClose}
                             className="group flex items-center gap-4 rounded-md border border-transparent p-2 transition-colors duration-300 hover:border-neutral-200 hover:bg-[#f7f5f1]"
                           >
@@ -298,7 +298,7 @@ export default function SearchBar({ open, onClose, categories = [] }) {
                       Try a different word, or browse all products.
                     </p>
                     <Link
-                      href="/shop"
+                      href="/products"
                       onClick={onClose}
                       className="mt-4 inline-block text-sm font-semibold text-neutral-900 underline decoration-neutral-400 underline-offset-[6px] hover:decoration-neutral-900"
                     >

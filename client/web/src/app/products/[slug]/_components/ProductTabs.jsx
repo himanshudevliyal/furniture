@@ -116,14 +116,38 @@ export default function ProductTabs({ product, children }) {
   const hasRelated = Boolean(product?.sub_category_id || product?.category_id);
   const hasFaqs = (product?.faqs ?? []).some((f) => f?.question && f?.answer);
   const jumpLinks = [
-    hasFeatures && { href: "#product-features", label: "Features", icon: Sparkles },
     hasGallery && { href: "#product-applications", label: "Applications", icon: Images },
+    hasFeatures && { href: "#product-features", label: "Features", icon: Sparkles },
     // Customization section always renders (it has its own empty states).
     { href: "#product-resources", label: "Resources", icon: FolderOpen },
     hasRelated && { href: "#product-related", label: "Related Products", icon: LayoutList },
     hasFaqs && { href: "#product-faqs", label: "FAQs", icon: HelpCircle },
   ].filter(Boolean);
   const jumpHrefs = jumpLinks.map((l) => l.href).join(",");
+
+  // One bar, one order: Overview → Applications → Features → Resources, then
+  // the remaining tabs, Related Products and FAQs.
+  const barOrder = [
+    "tab:overview",
+    "#product-applications",
+    "#product-features",
+    "#product-resources",
+    "tab:details",
+    "tab:specifications",
+    "tab:other-details",
+    "#product-related",
+    "#product-faqs",
+  ];
+  const barItems = barOrder
+    .map((key) => {
+      if (key.startsWith("tab:")) {
+        const tab = tabs.find((t) => t.value === key.slice(4));
+        return tab && { kind: "tab", ...tab };
+      }
+      const link = jumpLinks.find((l) => l.href === key);
+      return link && { kind: "jump", ...link };
+    })
+    .filter(Boolean);
 
   // Scroll-spy: while Features / FAQs sits under the sticky bar, highlight its
   // link instead of the tab. Anywhere else, the open tab stays highlighted.
@@ -181,54 +205,59 @@ export default function ProductTabs({ product, children }) {
       className="mx-auto w-full gap-0"
     >
       {/* ---------------- Tab bar (sticky, just below the site header) ---------------- */}
-      <div ref={barRef} className="sticky top-[58px] z-40 border-b bg-gray-100 md:top-[62px]">
+      <div ref={barRef} className="sticky top-[64px] z-40 border-b bg-gray-100 md:top-[76px]">
         <div className="mx-auto flex w-full max-w-7xl overflow-x-auto px-2 py-2 [scrollbar-width:none] lg:px-3">
           <TabsList className="h-auto! w-auto! shrink-0 justify-start! gap-0 rounded-none bg-transparent p-0">
-            {tabs.map(({ value, label, icon: Icon }) => (
-              <TabsTrigger
-                key={value}
-                value={value}
-                className={cn(
-                  tabItemClass,
-                  // Base TabsTrigger also whitens the open tab, so override it
-                  // explicitly while a Features / FAQs link is the active one.
-                  activeJump
-                    ? "data-active:bg-transparent data-active:text-neutral-600"
-                    : "data-active:bg-white data-active:text-black"
-                )}
-              >
-                <Icon className="h-5 w-5 shrink-0 text-current lg:h-4 lg:w-4" strokeWidth={1.7} />
-                <span className="whitespace-nowrap">{label}</span>
-              </TabsTrigger>
-            ))}
+            {barItems.map((item) => {
+              const Icon = item.icon;
+              if (item.kind === "tab") {
+                return (
+                  <TabsTrigger
+                    key={item.value}
+                    value={item.value}
+                    className={cn(
+                      tabItemClass,
+                      // Base TabsTrigger also whitens the open tab, so override it
+                      // explicitly while a jump link is the active one.
+                      activeJump
+                        ? "data-active:bg-transparent data-active:text-neutral-600"
+                        : "data-active:bg-white data-active:text-black"
+                    )}
+                  >
+                    <Icon className="h-5 w-5 shrink-0 text-current lg:h-4 lg:w-4" strokeWidth={1.7} />
+                    <span className="whitespace-nowrap">{item.label}</span>
+                  </TabsTrigger>
+                );
+              }
+              const { href } = item;
+              return (
+                // Sections stay in their own place on the page — these just
+                // scroll down to them.
+                <a
+                  key={href}
+                  href={href}
+                  aria-current={activeJump === href ? "location" : undefined}
+                  className={cn(tabItemClass, activeJump === href && "bg-white text-black")}
+                  onClick={(e) => {
+                    const target = document.querySelector(href);
+                    if (!target) return;
+                    e.preventDefault();
+                    setActiveJump(href);
+                    lockSpy(spyLockUntil);
+                    scrollBelowBar(target);
+                    history.replaceState(null, "", href);
+                  }}
+                >
+                  <Icon className="h-5 w-5 shrink-0 text-current lg:h-4 lg:w-4" strokeWidth={1.7} />
+                  <span className="whitespace-nowrap">{item.label}</span>
+                </a>
+              );
+            })}
           </TabsList>
-
-          {/* Features / FAQs stay in their own place on the page — these
-              just scroll down to them. */}
-          {jumpLinks.map(({ href, label, icon: Icon }) => (
-            <a
-              key={href}
-              href={href}
-              aria-current={activeJump === href ? "location" : undefined}
-              className={cn(tabItemClass, activeJump === href && "bg-white text-black")}
-              onClick={(e) => {
-                const target = document.querySelector(href);
-                if (!target) return;
-                e.preventDefault();
-                setActiveJump(href);
-                lockSpy(spyLockUntil);
-                scrollBelowBar(target);
-                history.replaceState(null, "", href);
-              }}
-            >
-              <Icon className="h-5 w-5 shrink-0 text-current lg:h-4 lg:w-4" strokeWidth={1.7} />
-              <span className="whitespace-nowrap">{label}</span>
-            </a>
-          ))}
         </div>
       </div>
 
-      <div ref={panelTopRef} className="scroll-mt-[130px] md:scroll-mt-[132px]" />
+      <div ref={panelTopRef} className="scroll-mt-[136px] md:scroll-mt-[146px]" />
       <Section className="py-0">
         {/* ---------------- Overview ---------------- */}
         <TabsContent value="overview" className="mt-0">
@@ -289,7 +318,7 @@ export default function ProductTabs({ product, children }) {
                 width={500}
                 height={500}
               
-                className="  md:sticky md:top-30  w-full  object-contain"
+                className="  md:sticky md:top-36  w-full  object-contain"
               />
             </div>
 }

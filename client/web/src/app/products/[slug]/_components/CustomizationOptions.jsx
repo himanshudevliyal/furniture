@@ -8,7 +8,6 @@ import {
   ChevronDown,
   ChevronRight,
   Download,
-  FileArchive,
   FileText,
   Palette,
 } from "lucide-react";
@@ -79,38 +78,46 @@ function MaterialGroup({ section }) {
   );
 }
 
-function FileList({ files, icon: Icon, fallbackTitle }) {
+// Big grey file icon (folded corner + type label), like a document thumbnail.
+function FileBadge({ label }) {
   return (
-    <ul className="grid grid-cols-1 gap-4 py-4 md:grid-cols-2">
+    <div className="relative flex h-24 w-20 shrink-0 flex-col items-center justify-end bg-neutral-400 pb-2 text-white [clip-path:polygon(0_0,70%_0,100%_26%,100%_100%,0_100%)]">
+      <span className="text-lg font-bold tracking-wide">{label}</span>
+      <span className="absolute inset-x-0 bottom-0 h-1.5 bg-neutral-500" aria-hidden />
+    </div>
+  );
+}
+
+function fileLabel(file, fallback) {
+  const raw = file.fileType || String(file.file || "").split(".").pop() || fallback;
+  return String(raw).replace(/[^a-z0-9]/gi, "").slice(0, 4).toUpperCase() || fallback;
+}
+
+function FileList({ files, fallbackTitle }) {
+  return (
+    <ul className="grid grid-cols-1 gap-5 py-5 md:grid-cols-2">
       {files.map((file, i) => (
         <li
           key={file.title || i}
-          className="flex items-center gap-4 border border-neutral-200 p-4 transition-shadow duration-300 hover:shadow-md"
+          className="flex items-center gap-5 border border-neutral-200 bg-white p-6 transition-shadow duration-300 hover:shadow-md sm:gap-6 sm:p-8"
         >
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#f4f0eb]">
-            <Icon className="h-5 w-5 text-[#E87717]" strokeWidth={1.6} />
-          </div>
+          <FileBadge label={fileLabel(file, "FILE")} />
           <div className="min-w-0 flex-1">
-            <p className="truncate text-base font-medium text-neutral-900">
+            <p className="text-base font-medium leading-snug text-neutral-900 sm:text-lg">
               {file.title || fallbackTitle}
             </p>
-            {file.fileType && (
-              <p className="mt-0.5 text-xs uppercase tracking-[0.04em] text-neutral-500">
-                {file.fileType} file
-              </p>
-            )}
+            <a
+              href={resolveFileUrl(file.file)}
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Download ${file.title || fallbackTitle}`}
+              className="group mt-4 inline-flex h-11 items-center gap-2.5 rounded-full bg-[#E87717] px-6 text-sm font-medium text-white transition-colors hover:bg-[#C9620E]"
+            >
+              Download
+              <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+            </a>
           </div>
-          <a
-            href={resolveFileUrl(file.file)}
-            download
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Download ${file.title || fallbackTitle}`}
-            className="rounded-full inline-flex h-10 shrink-0 items-center gap-2 border border-neutral-900 px-4 text-sm font-medium text-neutral-900 transition-colors hover:border-[#E87717] hover:bg-[#E87717] hover:text-white"
-          >
-            <Download className="h-4 w-4" />
-            <span className="hidden sm:inline">Download</span>
-          </a>
         </li>
       ))}
     </ul>
@@ -168,7 +175,7 @@ export default function CustomizationOptions({ product }) {
       label: "3D Models",
       icon: Box,
       content: models3d.length ? (
-        <FileList files={models3d} icon={FileArchive} fallbackTitle="3D Model" />
+        <FileList files={models3d} fallbackTitle="3D Model" />
       ) : (
         <EmptyPanel
           icon={Box}
@@ -182,7 +189,7 @@ export default function CustomizationOptions({ product }) {
       label: "Downloads",
       icon: Download,
       content: downloads.length ? (
-        <FileList files={downloads} icon={FileText} fallbackTitle="Download" />
+        <FileList files={downloads} fallbackTitle="Download" />
       ) : (
         <EmptyPanel
           icon={FileText}
@@ -206,7 +213,7 @@ export default function CustomizationOptions({ product }) {
   const current = panels.find((p) => p.value === active) ?? panels[0];
 
   return (
-    <Section id="product-resources" className="scroll-mt-[130px] bg-white md:scroll-mt-[132px]">
+    <Section id="product-resources" className="scroll-mt-[136px] bg-[#f4f0eb] md:scroll-mt-[146px]">
       <Heading
         eyebrow="CUSTOMIZATION"
         heading="Customization Options"
@@ -215,10 +222,10 @@ export default function CustomizationOptions({ product }) {
         className="mx-auto mb-10 max-w-3xl text-center"
       />
 
-      <div className="grid grid-cols-1 border border-neutral-200 bg-white lg:grid-cols-[320px_1fr]">
+      <div className="grid grid-cols-1 bg-white lg:grid-cols-[360px_1fr]">
         {/* Menu */}
-        <nav className="border-b border-neutral-200 bg-[#f4f0eb] lg:border-b-0 lg:border-r">
-          <p className="hidden px-8 pb-5 pt-8 type-eyebrow text-neutral-500 lg:block">
+        <nav className="bg-[#E87717]">
+          <p className="hidden px-10 pb-10 pt-10 text-sm font-medium uppercase tracking-wide text-white/80 lg:block">
             Product Information
           </p>
           <div className="grid auto-cols-fr grid-flow-col lg:grid-flow-row">
@@ -232,13 +239,13 @@ export default function CustomizationOptions({ product }) {
                   aria-pressed={isActive}
                   className={cn(
                     "group relative flex flex-col items-center justify-center gap-1.5 px-2 py-4 text-center text-xs font-medium transition-colors duration-300",
-                    "sm:text-sm lg:flex-row lg:justify-between lg:gap-3 lg:border-t lg:border-neutral-200 lg:px-8 lg:py-6 lg:text-left lg:text-base",
+                    "sm:text-sm lg:flex-row lg:justify-between lg:gap-3 lg:px-10 lg:py-7 lg:text-left lg:text-xl",
                     // Red marker: bottom edge on mobile, left edge on desktop.
-                    "after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-[#E87717] after:transition-opacity",
-                    "lg:after:inset-x-auto lg:after:inset-y-0 lg:after:left-0 lg:after:h-auto lg:after:w-1",
+                    "",
+                    "",
                     isActive
-                      ? "bg-white text-neutral-900 after:opacity-100"
-                      : "text-neutral-600 after:opacity-0 hover:bg-white hover:text-neutral-900",
+                      ? "bg-white text-neutral-900"
+                      : "text-white hover:bg-white/15",
                   )}
                 >
                   <span className="flex flex-col items-center gap-1.5 lg:flex-row lg:gap-3">
@@ -247,7 +254,7 @@ export default function CustomizationOptions({ product }) {
                         "h-5 w-5 shrink-0 transition-colors",
                         isActive
                           ? "text-[#E87717]"
-                          : "text-neutral-400 group-hover:text-neutral-700",
+                          : "text-white/80 group-hover:text-white",
                       )}
                       strokeWidth={1.7}
                     />
@@ -258,7 +265,7 @@ export default function CustomizationOptions({ product }) {
                       "hidden h-7 w-7 shrink-0 items-center justify-center rounded-full transition-all duration-300 lg:flex",
                       isActive
                         ? "bg-[#E87717] text-white"
-                        : "border border-neutral-300 text-neutral-500 group-hover:translate-x-1",
+                        : "bg-white text-neutral-900 group-hover:translate-x-1",
                     )}
                   >
                     <ChevronRight className="h-4 w-4" strokeWidth={2.25} />
@@ -272,7 +279,7 @@ export default function CustomizationOptions({ product }) {
         {/* Panel */}
         <div
           key={current.value}
-          className="animate-in fade-in px-5 py-4 duration-300 sm:px-8 lg:max-h-[560px] lg:overflow-y-auto lg:px-10 [scrollbar-color:#d4d4d4_transparent] [scrollbar-width:thin]"
+          className="animate-in fade-in bg-white px-5 py-4 duration-300 sm:px-8 lg:max-h-[560px] lg:overflow-y-auto lg:px-10 [scrollbar-color:#d4d4d4_transparent] [scrollbar-width:thin]"
         >
           {current.content}
         </div>

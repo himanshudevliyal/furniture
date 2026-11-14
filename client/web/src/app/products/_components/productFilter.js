@@ -256,7 +256,7 @@ export default function ProductFilter() {
                 </p>
                 {isAnyFilterActive && (
                   <Link
-                    href="/shop"
+                    href="/products"
                     className={cn(
                       buttonVariants({ variant: "outline" }),
                       "rounded-full border-neutral-300",

@@ -51,7 +51,7 @@ const socialLinks = [
 const quickLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Our Cases", href: "/cases" },
+  { label: "Our Projects", href: "/projects" },
   { label: "Our Clients", href: "/clients" },
   { label: "Careers", href: "/careers" },
   { label: "Contact Us", href: "/contact" },
@@ -239,11 +239,11 @@ export default function SiteFooter() {
 
           <div className="flex shrink-0 items-center">
             <Image
-              src="/logo-natraj-white.png"
+              src="/logo-natraj-white-v2.png"
               alt="Natraj Furniture"
               width={1200}
-              height={363}
-              className="h-auto w-[180px] object-contain sm:w-[215px]"
+              height={284}
+              className="h-auto w-[210px] object-contain sm:w-[260px]"
             />
           </div>
 

@@ -37,6 +37,9 @@ function IconButton({ label, children, badge, className = "", onClick }) {
 
 // Nav links shown after "Products"
 const navLinks = [
+  { label: "Our Clients", href: "/clients" },
+  { label: "Solution", href: "/solution" },
+  { label: "Projects", href: "/projects" },
   {
     label: "About",
     href: "/about",
@@ -47,7 +50,6 @@ const navLinks = [
       { label: "Quality", href: "/quality" },
     ],
   },
-  { label: "Cases", href: "/cases" },
   {
     label: "Inspiration",
     href: "/materials-colors",
@@ -57,7 +59,7 @@ const navLinks = [
       { label: "Resources", href: "/resources" },
     ],
   },
-  { label: "Our Clients", href: "/clients" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 const linkClass =
@@ -125,7 +127,7 @@ export default function Navbar() {
       onMouseLeave={scheduleClose}
       className="sticky  relative inset-x-0 top-0 z-[9999] w-full border-b border-neutral-200 bg-white text-neutral-900"
     >
-      <div className="mx-auto flex h-[58px] w-full max-w-[1600px] items-center justify-between gap-4 px-5 md:h-[62px] md:px-10">
+      <div className="mx-auto flex h-[64px] w-full max-w-[1600px] items-center justify-between gap-4 px-5 md:h-[76px] md:px-10">
         {/* LEFT — hamburger (mobile/tablet) + logo */}
         <div className="flex shrink-0 items-center gap-3">
 
@@ -136,8 +138,8 @@ export default function Navbar() {
           >
             <Image
               width={1200}
-              height={363}
-              className="h-auto w-[150px] object-contain md:w-[180px]"
+              height={284}
+              className="h-auto w-[200px] object-contain md:w-[260px]"
               src="/logo-natraj.png"
               alt="Natraj Office Furniture logo"
               priority
@@ -153,7 +155,7 @@ export default function Navbar() {
           >
             {/* PRODUCTS — hover opens the mega menu */}
             <Link
-              href="/shop"
+              href="/products"
               onMouseEnter={openMenu}
               onFocus={openMenu}
               aria-haspopup="true"

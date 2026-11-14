@@ -11,7 +11,7 @@ export default function NotFound() {
         have been removed, or the link is incorrect.
       </p>
       <Link
-        href="/shop"
+        href="/products"
         className="rounded-full bg-neutral-900 px-6 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-800"
       >
         Back to shop

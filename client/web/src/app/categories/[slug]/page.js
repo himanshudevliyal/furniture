@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 
@@ -33,6 +33,48 @@ export default function CategoryPage() {
     () => categories.find((c) => c.slug === slug) ?? null,
     [categories, slug],
   );
+
+  // Sub-category links are "/categories/<slug>#<sub>". Clicking one while
+  // already on this page made Next append the hash again ("#a#a") and the
+  // page did not scroll. Handle same-page hash links ourselves, keep a single
+  // hash in the URL, and scroll once the (client-loaded) sections exist.
+  const categoryId = category?.id;
+  useEffect(() => {
+    if (!categoryId) return;
+
+    const scrollToHash = (hash, smooth) => {
+      const id = decodeURIComponent((hash || "").split("#").filter(Boolean).pop() || "");
+      if (!id) return;
+      const url = `${window.location.pathname}#${id}`;
+      if (window.location.hash !== `#${id}`) history.replaceState(null, "", url);
+      const el = document.getElementById(id);
+      if (!el) return;
+      const top = el.getBoundingClientRect().top + window.scrollY - 80; // sticky navbar
+      window.scrollTo({ top: Math.max(0, top), behavior: smooth ? "smooth" : "auto" });
+    };
+
+    // initial load / reload with a hash (runs again once products load,
+    // because the sections change height then)
+    if (window.location.hash) scrollToHash(window.location.hash, false);
+
+    const onClick = (e) => {
+      const a = e.target.closest?.("a[href*='#']");
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const target = new URL(a.getAttribute("href"), window.location.href);
+      if (target.pathname !== window.location.pathname || !target.hash) return;
+      e.preventDefault();
+      e.stopPropagation();
+      scrollToHash(target.hash, true);
+    };
+    const onHashChange = () => scrollToHash(window.location.hash, true);
+
+    document.addEventListener("click", onClick, true);
+    window.addEventListener("hashchange", onHashChange);
+    return () => {
+      document.removeEventListener("click", onClick, true);
+      window.removeEventListener("hashchange", onHashChange);
+    };
+  }, [categoryId, productsLoading]);
 
   // ---------------- Loading state ----------------
   if (categoriesLoading) {
@@ -83,7 +125,7 @@ export default function CategoryPage() {
           have been removed, or the link is incorrect.
         </p>
         <Link
-          href="/shop"
+          href="/products"
           className="rounded-full bg-neutral-900 px-6 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-800"
         >
           Back to shop

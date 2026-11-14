@@ -5,7 +5,7 @@ import { ChevronRight } from "lucide-react";
 import { Section } from "@/components/layout/section";
 import Heading from "@/components/layout/heading";
 
-// Homepage "Our Cases": one card per project category (first photo of each
+// Homepage "Our Projects": one card per project category (first photo of each
 // folder in /img/projects), linking to the cases page.
 // `categories` comes from the server (lib/projects.js).
 export default function CaseCategories({ categories = [] }) {
@@ -14,7 +14,7 @@ export default function CaseCategories({ categories = [] }) {
   return (
     <Section aria-labelledby="cases-heading" className="w-full bg-white py-14 sm:py-16">
       <Heading
-        heading="Our Cases"
+        heading="Our Projects"
         subheading="Explore our completed workspace projects, featuring thoughtfully designed office furniture solutions built for modern, functional, and professional environments."
         className="mx-auto max-w-5xl text-center"
       />
@@ -23,7 +23,7 @@ export default function CaseCategories({ categories = [] }) {
         {categories.map((category) => (
           <Link
             key={category.slug}
-            href={`/cases?category=${category.slug}`}
+            href={`/projects?category=${category.slug}`}
             className="group block overflow-hidden rounded-lg bg-[#E87717] transition-colors hover:bg-[#C9620E]"
           >
             <div className="relative aspect-[3/2] overflow-hidden">

@@ -4,9 +4,9 @@ import { ArrowRight } from "lucide-react";
 // Shared by parallax-showcase.jsx (motion) and parallax-static.jsx.
 // Pass a different image/title/text/cta and a className for each use.
 export const PARALLAX_DEFAULTS = {
-  image: "/img/sustainable.png",
-  title: "Sustainable Spaces for a Thriving Planet",
-  text: "Bringing nature to work, leaving the wild untouched.",
+  image: "/img/sustainable.jpg",
+  title: "Crafted Responsibly. Built to Last.",
+  text: "At Natraj, sustainability begins on the factory floor. We choose durable, responsibly sourced materials, cut waste through careful planning, and build furniture that serves workplaces for years, so great workspaces never have to cost the planet.",
   label: "Sustainable spaces",
 };
 

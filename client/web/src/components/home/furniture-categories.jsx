@@ -7,21 +7,21 @@ import { Section } from "@/components/layout/section";
 const CATEGORIES = [
   {
     title: "Office Desks",
-    text: "Modular workstation, executive & adjustable desk",
+    text: "Modular workstations & executive desks",
     image: "/img/home-categories/office-desks.webp",
     href: "/categories/desk-and-table",
   },
   {
-    title: "Office Partitions",
+    title: "Adjustable Desk",
+    text: "Height-adjustable desks for healthier work",
+    image: "/img/hero/desk-and-table.webp",
+    href: "/categories/desk-and-table",
+  },
+  {
+    title: "Cubicles",
     text: "Cubicle & call center workstations",
     image: "/img/home-categories/office-partitions.webp",
     href: "/categories/office-partitions",
-  },
-  {
-    title: "Partition Wall",
-    text: "Booth & space division",
-    image: "/img/home-categories/partition-wall.webp",
-    href: "/categories/office-partitions#office-pod",
   },
   {
     title: "Office Chair",
@@ -66,7 +66,7 @@ export default function FurnitureCategories() {
           Office Furniture Categories
         </h2>
         <Link
-          href="/shop"
+          href="/products"
           className="shrink-0 text-sm text-neutral-600 transition-colors hover:text-[#E87717]"
         >
           View All Products →

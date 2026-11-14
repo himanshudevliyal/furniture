@@ -6,9 +6,9 @@ export const revalidate = 3600;
 
 const STATIC_ROUTES = [
   { path: "/", priority: 1 },
-  { path: "/shop", priority: 0.9 },
+  { path: "/products", priority: 0.9 },
   { path: "/about", priority: 0.7 },
-  { path: "/cases", priority: 0.7 },
+  { path: "/projects", priority: 0.7 },
   { path: "/materials-colors", priority: 0.6 },
   { path: "/resources", priority: 0.6 },
   { path: "/workshop", priority: 0.6 },
@@ -56,7 +56,7 @@ export default async function sitemap() {
       .map((c) => entry(`/categories/${c.slug}`, c.updated_at, 0.8)),
     ...products
       .filter((p) => p.slug && p.is_active !== false)
-      .map((p) => entry(`/shop/${p.slug}`, p.updated_at, 0.7)),
+      .map((p) => entry(`/products/${p.slug}`, p.updated_at, 0.7)),
     ...blogs
       .filter((b) => b.slug)
       .map((b) => entry(`/blog/${b.slug}`, b.date || b.created_at, 0.5)),

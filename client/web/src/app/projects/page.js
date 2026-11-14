@@ -4,14 +4,14 @@ import VideoTours from "@/components/home/video-tours";
 import ProjectsGrid from "./_componets/products";
 
 export const metadata = {
-  title: "Our Cases",
+  title: "Our Projects",
   description:
     "Office furniture projects delivered by Natraj Office Furniture for corporate offices, institutions and commercial spaces.",
-  alternates: { canonical: "/cases" },
+  alternates: { canonical: "/projects" },
 };
 
 // `?category=<slug>` (from the homepage case cards) opens that tab.
-export default async function OurCases({ searchParams }) {
+export default async function OurProjects({ searchParams }) {
   const { category } = await searchParams;
   const categories = getProjectCategories();
   const initialCategory = categories.some((c) => c.slug === category) ? category : undefined;
@@ -20,10 +20,10 @@ export default async function OurCases({ searchParams }) {
     <>
       <BreadcrumbBanner
         backgroundImage="/img/projects/workstation/workstation-013.jpg"
-        title="Our Cases"
+        title="Our Projects"
         breadcrumbs={[
           { label: "Home", href: "/" },
-          { label: "Cases", href: "/cases" },
+          { label: "Projects", href: "/projects" },
         ]}
       />
 

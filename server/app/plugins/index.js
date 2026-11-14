@@ -1,5 +1,6 @@
 import security from "./security.js";
 import cors from "./cors.js";
+import compress from "./compress.js";
 import cookie from "./cookie.js";
 import formbody from "./formbody.js";
 import multipart from "./multipart.js";
@@ -19,6 +20,7 @@ export default async function registerPlugins(app) {
   await app.register(security);
 
   await app.register(cors);
+  await app.register(compress);
   await app.register(staticFiles);
   await app.register(cookie);
   await app.register(formbody);

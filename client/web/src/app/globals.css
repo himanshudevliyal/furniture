@@ -542,3 +542,93 @@
     animation: none;
   }
 }
+
+/* ---------- Hero slider text animation ---------- */
+@keyframes hero-word-in {
+  from { transform: translateY(110%) rotate(3deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes hero-fade-in {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-zoom {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+/* each word sits in a mask so it slides up from behind a line */
+.hero-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+  margin-right: 0.26em;
+}
+.hero-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(110%);
+  transform-origin: left bottom;
+  will-change: transform, opacity;
+}
+.hero-fade {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.hero-img { will-change: transform; }
+/* leaving slide: text fades out gently instead of vanishing */
+.hero-slide:not([data-active="true"]) .hero-fade {
+  transition: opacity 0.5s ease-in;
+}
+.hero-slide[data-active="true"] .hero-word {
+  animation: hero-word-in 1s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) both;
+}
+.hero-slide[data-active="true"] .hero-fade {
+  animation: hero-fade-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) both;
+}
+.hero-slide[data-active="true"] .hero-img {
+  animation: hero-zoom 10s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-progress {
+  transform-origin: left;
+  animation: hero-progress var(--ms, 5000ms) linear both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-word, .hero-fade { opacity: 1; transform: none; animation: none !important; }
+  .hero-img, .hero-progress { animation: none !important; }
+}
+
+/* ---------- Stats section reveal ---------- */
+.stats-reveal,
+.stats-row {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--d, 0ms);
+}
+.stats-reveal.is-in,
+.stats-row.is-in {
+  opacity: 1;
+  transform: none;
+}
+.stats-bar {
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--d, 0ms);
+}
+.stats-row.is-in .stats-bar {
+  transform: scaleY(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .stats-reveal, .stats-row, .stats-bar {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

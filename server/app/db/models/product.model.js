@@ -282,7 +282,9 @@ const get = async (req) => {
 
   const query = `
   SELECT
-      prd.id, prd.slug, prd.title, prd.thumbnail, prd.short_description, prd.hero, prd.gallery,
+      prd.id, prd.slug, prd.title, prd.thumbnail, prd.short_description,
+      -- list only needs hero images (card hover photo); full hero/gallery come from get-by-slug
+      jsonb_build_object('images', COALESCE(prd.hero->'images', '[]'::jsonb)) AS hero,
       prd.created_at, prd.category_id, prd.sub_category_id, prd.is_active, prd.sort_order,
       cat.title AS category_title, cat.slug AS category_slug,
       sc.title AS sub_category_title, sc.slug AS sub_category_slug
@@ -398,3 +400,4 @@ export default {
   deleteById: deleteById,
   getProductByCategory: getProductByCategory,
 };
+

@@ -198,8 +198,8 @@ export default function MobileMenu({ categories = [], links = [] }) {
           <Link href="/" onClick={close} aria-label="Home">
             <Image
               width={1200}
-              height={363}
-              className="h-auto w-[145px] object-contain"
+              height={284}
+              className="h-auto w-[185px] object-contain"
               src="/logo-natraj.png"
               alt="Natraj Office Furniture logo"
             />

@@ -57,7 +57,7 @@ export const columns = (openModal, setId, updateMutation) => [
       return (
         // Opens the product on the live website (not the dashboard) in a new tab.
         <a
-          href={`https://natrajfurniture.com/shop/${slug}`}
+          href={`https://natrajfurniture.com/products/${slug}`}
           target="_blank"
           rel="noopener noreferrer"
           className="hover:underline capitalize"

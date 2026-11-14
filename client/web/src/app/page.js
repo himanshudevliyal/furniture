@@ -1,5 +1,5 @@
 
-import BlogSection from "@/components/blog-section";
+// import BlogSection from "@/components/blog-section";
 import FurnitureCategories from "@/components/home/furniture-categories";
 import HeroSection from "@/components/hero-section";
 import { LazyParallaxShowcase as ParallaxShowcase } from "@/components/home/lazy-motion-sections";
@@ -8,7 +8,7 @@ import OurClient from "@/components/our-client";
 import CaseCategories from "@/components/home/case-categories";
 import VideoTours from "@/components/home/video-tours";
 import { getProjectCategories } from "@/lib/projects";
-import ProjectSupport from "@/components/home/project-support";
+// import ProjectSupport from "@/components/home/project-support";
 import WhyChooseUs from "@/components/home/why-choose-us";
 import StatsSection from "@/components/stats-section";
 
@@ -27,22 +27,22 @@ export default function Home() {
     <main className="relative">
       {/* 1. Intro */}
       <HeroSection />
-      <StatsSection />
 
       {/* 2. What we make */}
       <FurnitureCategories />
       {/* <FeaturedProducts /> */}
+      <StatsSection />
 
       {/* 3. Who it's for */}
       {/* <SpacesWeCaterTo /> */}
-      <IndustriesWeServe />
+      {/* <IndustriesWeServe /> */}
 
       {/* 4. Brand statement (parallax break) */}
       <ParallaxShowcase />
 
       {/* 5. How we deliver + proof of work */}
       <WhyChooseUs />
-      <ProjectSupport />
+      {/* <ProjectSupport /> */}
       <CaseCategories categories={getProjectCategories()} />
       <VideoTours />
 
@@ -58,7 +58,7 @@ export default function Home() {
       />
 
       {/* 7. Content */}
-      <BlogSection />
+      {/* <BlogSection /> */}
     </main>
   );
 }

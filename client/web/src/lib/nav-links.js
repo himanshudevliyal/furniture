@@ -5,7 +5,7 @@ export const navLinks = [
   },
   {
     label: "Shop",
-    href: "/shop",
+    href: "/products",
     // dropdown removed — plain link now
   },
   {

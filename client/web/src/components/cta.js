@@ -2,14 +2,35 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { usePathname } from "next/navigation";
 import { Phone, ArrowUp } from "lucide-react";
 
 // ---------------------------------------------------------------------------
 // Data
 // ---------------------------------------------------------------------------
 
-export const PHONE_NUMBER = "+919810438876";
-export const WHATSAPP_URL = "https://wa.me/919810438876";
+export const PHONE_NUMBER = "+919810418877";
+export const WHATSAPP_URL = "https://wa.me/919810418877";
+
+// WhatsApp link with a ready message that tells us the enquiry came from the
+// website and which page (title + URL) the visitor was on.
+export function useWhatsappUrl() {
+  const pathname = usePathname();
+  const [url, setUrl] = useState(WHATSAPP_URL);
+
+  useEffect(() => {
+    // Wait a moment so document.title has updated for the new route.
+    const t = setTimeout(() => {
+      const text =
+        "Hello Natraj Office Furniture, I found you on your website and would like to know more.\n\n" +
+        `Page: ${document.title}\n${window.location.href}`;
+      setUrl(`${WHATSAPP_URL}?text=${encodeURIComponent(text)}`);
+    }, 150);
+    return () => clearTimeout(t);
+  }, [pathname]);
+
+  return url;
+}
 
 // Hide the mobile bar once the page is within this many px of the bottom.
 const BOTTOM_OFFSET = 100;
@@ -38,6 +59,7 @@ export function WhatsappIcon({ className }) {
 export default function FloatingCta() {
   const [showMobileBar, setShowMobileBar] = useState(true);
   const lastScrollY = useRef(0);
+  const whatsappUrl = useWhatsappUrl();
 
   useEffect(() => {
     lastScrollY.current = window.scrollY;
@@ -79,7 +101,7 @@ export default function FloatingCta() {
         </a>
 
         <a
-          href={WHATSAPP_URL}
+          href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"
@@ -105,7 +127,7 @@ export default function FloatingCta() {
         }`}
       >
         <a
-          href={WHATSAPP_URL}
+          href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="flex flex-1 items-center justify-center gap-2 py-3 text-sm font-medium"

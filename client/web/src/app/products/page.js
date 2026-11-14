@@ -6,7 +6,7 @@ export const metadata = {
   title: "Office Furniture Products",
   description:
     "Browse office workstations, desks and tables, seating, storage, partitions and more from Natraj Office Furniture.",
-  alternates: { canonical: "/shop" },
+  alternates: { canonical: "/products" },
 };
 
 export default function SearchPage(params) {
@@ -16,7 +16,7 @@ export default function SearchPage(params) {
             title="Shop"
             breadcrumbs={[
               { label: "Home", href: "/" },
-              { label: "Contact", href: "/shop" },
+              { label: "Contact", href: "/products" },
             ]}
           />
     

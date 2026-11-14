@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-import { WHATSAPP_URL, WhatsappIcon } from "@/components/cta";
+import { useWhatsappUrl, WhatsappIcon } from "@/components/cta";
 
 // Call-to-action band shown on every page, right above the footer.
 export default function FooterCta() {
+  const whatsappUrl = useWhatsappUrl();
   return (
     <section className="relative overflow-hidden bg-gradient-to-r from-[#C9620E] via-[#E87717] to-[#D66B10] text-white">
       {/* Decorative rings */}
@@ -35,10 +36,10 @@ export default function FooterCta() {
 
         <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
           <Link
-            href="/contact"
+            href="/contact#enquiry"
             className="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 type-button text-[#E87717] shadow-lg shadow-black/10 transition-all hover:bg-neutral-100"
           >
-            Contact Us
+            Request a Quote
             <ArrowRight
               className="h-4 w-4 transition-transform group-hover:translate-x-1"
               aria-hidden
@@ -46,7 +47,7 @@ export default function FooterCta() {
           </Link>
 
           <a
-            href={WHATSAPP_URL}
+            href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 rounded-full border border-white/70 px-6 py-3 type-button text-white transition-colors hover:bg-white hover:text-[#E87717]"

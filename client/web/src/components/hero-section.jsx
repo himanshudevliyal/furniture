@@ -32,7 +32,7 @@ const slides = [
     subtitle:
       "Desks, workstations, seating, partitions and storage for corporate offices and commercial projects.",
     category: "Office Furniture",
-    href: "/shop",
+    href: "/products",
   },
   {
     image: "/img/hero/workstations.jpg",
@@ -68,7 +68,7 @@ const slides = [
   },
 ];
 
-const AUTOPLAY_MS = 3000;
+const AUTOPLAY_MS = 10000;
 
 // Only the first slide title is the page <h1>; the rest are <h2>.
 function SlideTitle({ as: Tag, ...props }) {
@@ -134,7 +134,11 @@ export default function HeroSlider() {
       onBlur={() => setPaused(false)}
       className="relative w-full overflow-hidden bg-neutral-200"
     >
-      <Carousel setApi={setApi} opts={{ loop: true }} className="w-full">
+      <Carousel
+        setApi={setApi}
+        opts={{ loop: true, duration: 42 }}
+        className="w-full"
+      >
         <CarouselContent className="ml-0">
           {slides.map((slide, index) => (
             <CarouselItem
@@ -143,8 +147,11 @@ export default function HeroSlider() {
               aria-label={`${index + 1} of ${slides.length}`}
               className="pl-0"
             >
-              {/* Full screen minus navbar: 58px / 62px (md) + 1px border */}
-              <div className="relative h-[calc(100svh-59px)] min-h-[440px] w-full md:h-[calc(100svh-63px)]">
+              {/* Full screen minus navbar: 64px / 76px (md) + 1px border */}
+              <div
+                data-active={current === index}
+                className="hero-slide relative h-[calc(100svh-65px)] min-h-[440px] w-full overflow-hidden md:h-[calc(100svh-77px)]"
+              >
                 {(index === 0 || restSlidesReady) && (
                   <Image
                     src={slide.image}
@@ -152,7 +159,7 @@ export default function HeroSlider() {
                     fill
                     sizes="100vw"
                     priority={index === 0}
-                    className={`object-cover ${slide.imagePosition ?? ""}`}
+                    className={`hero-img object-cover ${slide.imagePosition ?? ""}`}
                   />
                 )}
 
@@ -176,11 +183,22 @@ export default function HeroSlider() {
     xl:text-5xl
   "
 >
-  {slide.title}
+  {slide.title.split(" ").map((word, w) => (
+    <span key={w} className="hero-mask">
+      <span
+        className="hero-word"
+        style={{ "--d": `${200 + w * 110}ms` }}
+      >
+        {word}
+      </span>
+    </span>
+  ))}
 </SlideTitle>
 
 <p
+  style={{ "--d": `${200 + slide.title.split(" ").length * 110 + 150}ms` }}
   className="
+    hero-fade
     mt-4
     max-w-md
     text-sm
@@ -197,7 +215,10 @@ export default function HeroSlider() {
 </p>
 
                   {/* Actions */}
-                  <div className="mt-6 flex flex-wrap items-center gap-3 md:mt-8">
+                  <div
+                    style={{ "--d": `${200 + slide.title.split(" ").length * 110 + 350}ms` }}
+                    className="hero-fade mt-6 flex flex-wrap items-center gap-3 md:mt-8"
+                  >
                     {slide.actions ? (
                       slide.actions.map((action) => (
                         <Link
@@ -261,12 +282,20 @@ export default function HeroSlider() {
             >
               <span
                 aria-hidden
-                className={`h-2.5 w-2.5 rounded-full transition-colors duration-300 ${
+                className={`relative h-2.5 overflow-hidden rounded-full transition-[width,background-color] duration-500 ease-out ${
                   current === index
-                    ? "bg-white"
-                    : "bg-white/70 group-hover:bg-white"
+                    ? "w-9 bg-white/40"
+                    : "w-2.5 bg-white/70 group-hover:bg-white"
                 }`}
-              />
+              >
+                {current === index && (
+                  <span
+                    key={`p-${current}`}
+                    className="hero-progress absolute inset-0 rounded-full bg-white"
+                    style={{ "--ms": `${AUTOPLAY_MS}ms` }}
+                  />
+                )}
+              </span>
             </button>
           ))}
         </div>

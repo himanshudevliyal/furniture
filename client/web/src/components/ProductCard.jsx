@@ -35,7 +35,7 @@ export default function ProductCard({ product }) {
 
   return (
     <Link
-      href={`/shop/${product.slug}`}
+      href={`/products/${product.slug}`}
       className="
         group flex flex-col bg-white
         border-b border-neutral-200 px-5 py-6

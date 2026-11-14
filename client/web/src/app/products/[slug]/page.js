@@ -38,11 +38,11 @@ export async function generateMetadata({ params }) {
     title,
     description,
     ...(product.meta_keywords ? { keywords: product.meta_keywords } : {}),
-    alternates: { canonical: `/shop/${slug}` },
+    alternates: { canonical: `/products/${slug}` },
     openGraph: {
       title,
       description,
-      url: `/shop/${slug}`,
+      url: `/products/${slug}`,
       ...(image ? { images: [{ url: image, alt: product.title }] } : {}),
     },
   };
@@ -63,8 +63,8 @@ export default async function ProductPage({ params }) {
       {/* Sections up to the FAQs go inside ProductTabs so its tab bar stays
           sticky through them (Features / FAQs are jump links in that bar). */}
       <ProductTabs product={product}>
-        <ProductFeatures product={product} />
         <FurnitureProductsShowcase product={product}></FurnitureProductsShowcase>
+        <ProductFeatures product={product} />
         <CustomizationOptions product={product} />
 
         <RelatedProducts product={product} />

@@ -1,8 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // The projects page moved to /cases
   async redirects() {
-    return [{ source: "/projects", destination: "/cases", permanent: true }];
+    return [
+      // The cases page is now /projects
+      { source: "/cases", destination: "/projects", permanent: true },
+      // The shop moved to /products
+      { source: "/shop", destination: "/products", permanent: true },
+      { source: "/shop/:slug", destination: "/products/:slug", permanent: true },
+    ];
   },
   images: {
     remotePatterns: [
