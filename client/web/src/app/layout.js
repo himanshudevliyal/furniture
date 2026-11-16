@@ -79,8 +79,9 @@ export const metadata = {
     locale: "en_IN",
   },
   twitter: { card: "summary_large_image" },
-  // Bing Webmaster Tools site verification.
+  // Google Search Console and Bing Webmaster Tools site verification.
   verification: {
+    google: "aDK1gkxFO-BZp8gIKRX28WAzId-fPEr45vqVS2kOegY",
     other: { "msvalidate.01": "6E72AC23AE4D4B73804848E30B8EACDA" },
   },
 };
@@ -88,6 +89,19 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${oppoSansEn.variable} ${oppoSans.variable} h-full antialiased`}>
+      <head>
+        {/* Google Tag Manager */}
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PMT4HKG2"></script>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+`,
+          }}
+        />
+      </head>
      <body
         className="min-h-full flex flex-col font-oppo"
         suppressHydrationWarning
