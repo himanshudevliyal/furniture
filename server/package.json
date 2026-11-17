@@ -17,7 +17,8 @@
     "migrate:status": "node scripts/migrate.js status",
     "seed": "node scripts/seed.js up",
     "seed:down": "node scripts/seed.js down",
-    "seed:status": "node scripts/seed.js status"
+    "seed:status": "node scripts/seed.js status",
+    "test:mail": "node scripts/test-mail.js"
   },
   "author": "Vishal Gautam",
   "dependencies": {
