@@ -14,54 +14,22 @@ import FloatingCta from "@/components/cta";
 import FooterCta from "@/components/footer-cta";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
-// Primary OPPOSans EN files. The Regular/Medium files only contain A-Z, a-z
-// and 0-9 (no space or punctuation), so no fallback is set here — missing
-// glyphs fall through to `oppoSans` below instead of a system font.
-const oppoSansEn = localFont({
+// Open Sans (same family as krost.com.au), self-hosted variable font: one file
+// covers every weight from 300 to 800, so 400/500/600/700 all render true.
+const openSans = localFont({
   src: [
     {
-      path: "../../public/font/OPPOSans-R-EN.woff2",
-      weight: "400",
+      path: "../../public/font/open-sans/OpenSans-Variable-latin.woff2",
+      weight: "300 800",
       style: "normal",
     },
     {
-      path: "../../public/font/OPPOSans-M-EN.woff2",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../../public/font/OPPOSans-B-EN.woff2",
-      weight: "700",
-      style: "normal",
+      path: "../../public/font/open-sans/OpenSans-Italic-Variable-latin.woff2",
+      weight: "300 800",
+      style: "italic",
     },
   ],
-  variable: "--font-oppo-en",
-  display: "swap",
-  adjustFontFallback: false,
-});
-
-// Latin-only WOFF2 subsets (~18 KB each) of the original OPPOSans TTFs
-// (~10 MB each, mostly CJK glyphs the site never shows). Only the weights the
-// site uses are loaded: 400, 500 and 700 (600 resolves to 700).
-const oppoSans = localFont({
-  src: [
-    {
-      path: "../../public/font/opposans-latin/OPPOSansRegular-latin.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../public/font/opposans-latin/OPPOSansMedium-latin.woff2",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../../public/font/opposans-latin/OPPOSansBold-latin.woff2",
-      weight: "700",
-      style: "normal",
-    },
-  ],
-  variable: "--font-oppo",
+  variable: "--font-open-sans",
   display: "swap",
 });
 
@@ -88,7 +56,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${oppoSansEn.variable} ${oppoSans.variable} h-full antialiased`}>
+    <html lang="en" className={`${openSans.variable} h-full antialiased`}>
       <head>
         {/* Google Tag Manager */}
         <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PMT4HKG2"></script>
@@ -103,7 +71,7 @@ export default function RootLayout({ children }) {
         />
       </head>
      <body
-        className="min-h-full flex flex-col font-oppo"
+        className="min-h-full flex flex-col font-sans"
         suppressHydrationWarning
       >
       <ProductProvider>

@@ -21,7 +21,7 @@ import {
 } from "@/components/category-mega-menu";
 
 const rowClass =
-  "flex w-full items-center justify-between py-4 text-left text-[15px] font-semibold tracking-[0.06em] text-neutral-900 transition-colors hover:text-neutral-600";
+  "flex w-full items-center justify-between py-4 text-left text-[17px] font-medium tracking-[0.02em] text-neutral-900 transition-colors hover:text-neutral-600";
 
 const STAGGER_START = 120; // ms, after the panel has started moving
 const STAGGER_STEP = 45; // ms between rows
@@ -100,13 +100,13 @@ function ProductsAccordion({ categories, onNavigate }) {
 
                 {subs.length > 0 && (
                   <Collapse open={isOpen}>
-                    <ul className="space-y-3 pb-3 pl-8">
+                    <ul className="space-y-3.5 pb-3 pl-8">
                       {subs.map((sub) => (
                         <li key={sub.id}>
                           <Link
                             href={subCategoryHref(category, sub)}
                             onClick={onNavigate}
-                            className="block text-[14px] text-neutral-500 transition-colors hover:text-neutral-900"
+                            className="block text-[16px] font-normal text-neutral-800 transition-colors hover:text-black"
                           >
                             {subCategoryLabel(sub)}
                           </Link>

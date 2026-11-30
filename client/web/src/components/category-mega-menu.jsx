@@ -61,7 +61,7 @@ export default function CategoryMegaMenu({
       }`}
     >
       <div
-        className={`mx-auto max-h-[calc(100vh-130px)] max-w-[1400px] overflow-y-auto px-10 py-10 transition-[opacity,transform] motion-reduce:transition-none ${
+        className={`mx-auto max-h-[calc(100vh-110px)] max-w-[1400px] overflow-y-auto px-10 py-10 [scrollbar-color:#cfcfcf_transparent] [scrollbar-width:thin] transition-[opacity,transform] motion-reduce:transition-none ${
           open
             ? "translate-y-0 opacity-100 delay-100 duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
             : "-translate-y-2 opacity-0 duration-200 ease-in"
@@ -79,14 +79,14 @@ export default function CategoryMegaMenu({
             ))}
           </div>
         ) : categories.length === 0 ? (
-          <p className="text-[14px] text-neutral-500">
+          <p className="text-[16px] text-neutral-600">
             No categories available.
           </p>
         ) : (
           <div
             className="grid gap-x-8 gap-y-10"
             style={{
-              gridTemplateColumns: "repeat(auto-fill, minmax(150px, 0.5fr))",
+              gridTemplateColumns: "repeat(auto-fill, minmax(210px, 0.5fr))",
             }}
           >
             {categories.map((category) => {
@@ -97,19 +97,19 @@ export default function CategoryMegaMenu({
                   <Link
                     href={categoryHref(category)}
                     onClick={onNavigate}
-                    className="block text-[14px] font-bold leading-snug text-neutral-900 transition-colors hover:text-neutral-600"
+                    className="block text-[20px] font-medium leading-snug text-[#33322f] transition-colors hover:text-neutral-600 min-[1401px]:text-[24px]"
                   >
                     {category.title}
                   </Link>
 
                   {subs.length > 0 && (
-                    <ul className="mt-5 space-y-4">
+                    <ul className="mt-6 space-y-1">
                       {subs.map((sub) => (
                         <li key={sub.id}>
                           <Link
                             href={subCategoryHref(category, sub)}
                             onClick={onNavigate}
-                            className="block text-[14px] leading-normal text-neutral-500 transition-colors hover:text-neutral-900"
+                            className="block text-[16px] font-normal leading-[30px] text-[#33322f] transition-colors hover:text-black"
                           >
                             {subCategoryLabel(sub)}
                           </Link>

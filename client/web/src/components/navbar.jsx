@@ -63,7 +63,7 @@ const navLinks = [
 ];
 
 const linkClass =
-  "flex items-center gap-1 whitespace-nowrap text-[14px] font-light text-neutral-700 transition-colors hover:text-black";
+  "flex items-center gap-1 whitespace-nowrap text-[15px] font-medium text-neutral-900 transition-colors hover:text-black xl:text-[16px]";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -194,7 +194,7 @@ export default function Navbar() {
                         <li key={child.href}>
                           <Link
                             href={child.href}
-                            className="block whitespace-nowrap px-5 py-2.5 text-[14px] text-neutral-700 transition-colors hover:bg-neutral-50 hover:text-[#E87717]"
+                            className="block whitespace-nowrap px-5 py-2.5 text-[16px] text-neutral-800 transition-colors hover:bg-neutral-50 hover:text-[#E87717]"
                           >
                             {child.label}
                           </Link>
@@ -300,7 +300,6 @@ export default function Navbar() {
     </header>
   );
 }
-
 
 
 
