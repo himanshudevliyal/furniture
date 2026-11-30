@@ -63,7 +63,7 @@ const navLinks = [
 ];
 
 const linkClass =
-  "flex items-center gap-1 whitespace-nowrap text-[15px] font-medium text-neutral-900 transition-colors hover:text-black xl:text-[16px]";
+  "flex items-center gap-1 whitespace-nowrap type-nav text-neutral-900 transition-colors hover:text-black";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -139,7 +139,7 @@ export default function Navbar() {
             <Image
               width={1200}
               height={329}
-              className="h-[50px] w-auto object-contain md:h-[66px]"
+              className="h-[50px] w-auto object-contain md:h-[66px] lg:h-[54px] xl:h-[66px]"
               src="/logo-natraj-v3.png"
               alt="Natraj Office Furniture logo"
               priority
@@ -148,10 +148,10 @@ export default function Navbar() {
         </div>
 
         {/* RIGHT — nav links + CTA + icons */}
-        <div className="flex min-w-0 items-center gap-4 xl:gap-8">
+        <div className="flex min-w-0 items-center gap-3 xl:gap-8">
           <nav
             aria-label="Main"
-            className="hidden items-center gap-5 lg:flex xl:gap-10"
+            className="hidden items-center gap-3.5 lg:flex xl:gap-10"
           >
             {/* PRODUCTS — hover opens the mega menu */}
             <Link
@@ -194,7 +194,7 @@ export default function Navbar() {
                         <li key={child.href}>
                           <Link
                             href={child.href}
-                            className="block whitespace-nowrap px-5 py-2.5 text-[16px] text-neutral-800 transition-colors hover:bg-neutral-50 hover:text-[#E87717]"
+                            className="block whitespace-nowrap px-5 py-2.5 type-body text-neutral-800 transition-colors hover:bg-neutral-50 hover:text-[#E87717]"
                           >
                             {child.label}
                           </Link>

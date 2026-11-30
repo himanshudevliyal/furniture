@@ -172,7 +172,7 @@ export default function ProjectsGrid({ categories = [], initialCategory }) {
             <button
               type="button"
               onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
-              className="group inline-flex items-center gap-3 rounded-md bg-black py-2.5 pl-5 pr-2.5 text-[15px] font-semibold text-white transition-colors duration-300 hover:bg-neutral-800"
+              className="group inline-flex items-center gap-3 rounded-md bg-black py-2.5 pl-5 pr-2.5 type-button text-white transition-colors duration-300 hover:bg-neutral-800"
             >
               Load More Projects
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-neutral-700 transition-transform duration-300 group-hover:translate-y-0.5">

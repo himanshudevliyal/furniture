@@ -78,7 +78,7 @@ export function FilterSidebar({
           <div>
             <div className="flex items-center gap-2 mb-4">
               <Filter className="h-4 w-4 text-primary" />
-              <span className="type-card-title font-bold">Categories</span>
+              <span className="type-card-title">Categories</span>
             </div>
 
             <div className="space-y-2">
@@ -112,7 +112,7 @@ export function FilterSidebar({
       <div>
         <div className="flex items-center gap-2 mb-3">
           <IndianRupee className="h-4 w-4 text-primary" />
-          <span className="type-card-title font-bold">Price</span>
+          <span className="type-card-title">Price</span>
         </div>
 
         {/* Price Display */}

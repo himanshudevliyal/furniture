@@ -165,7 +165,7 @@ export default function ProductFilter() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <aside className="hidden lg:col-span-3 lg:block">
             <div className="lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:pr-2">
-              <h2 className="mb-6 type-card-title font-bold text-neutral-900">
+              <h2 className="mb-6 type-card-title text-neutral-900">
                 Filters
               </h2>
 

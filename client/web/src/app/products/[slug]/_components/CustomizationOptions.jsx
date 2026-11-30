@@ -82,7 +82,7 @@ function MaterialGroup({ section }) {
 function FileBadge({ label }) {
   return (
     <div className="relative flex h-24 w-20 shrink-0 flex-col items-center justify-end bg-neutral-400 pb-2 text-white [clip-path:polygon(0_0,70%_0,100%_26%,100%_100%,0_100%)]">
-      <span className="text-lg font-bold tracking-wide">{label}</span>
+      <span className="type-heading tracking-wide">{label}</span>
       <span className="absolute inset-x-0 bottom-0 h-1.5 bg-neutral-500" aria-hidden />
     </div>
   );
