@@ -72,7 +72,7 @@ function JobCard({ job, onApply }) {
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls={panelId}
-              className="inline-flex items-center gap-2 rounded-md border border-neutral-300 px-5 py-3 type-button text-neutral-900 transition-colors duration-300 hover:border-neutral-900"
+              className="inline-flex items-center gap-2 rounded-md border border-neutral-300 px-5 py-3 text-[15px] font-semibold text-neutral-900 transition-colors duration-300 hover:border-neutral-900"
             >
               {open ? "Hide Details" : "View Details"}
               <ChevronDown
@@ -84,7 +84,7 @@ function JobCard({ job, onApply }) {
           <button
             type="button"
             onClick={() => onApply(job.id)}
-            className="group inline-flex items-center gap-3 rounded-md bg-black py-2.5 pl-5 pr-2.5 type-button text-white transition-colors duration-300 hover:bg-neutral-800"
+            className="group inline-flex items-center gap-3 rounded-md bg-black py-2.5 pl-5 pr-2.5 text-[15px] font-semibold text-white transition-colors duration-300 hover:bg-neutral-800"
           >
             Apply Now
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-neutral-700 transition-transform duration-300 group-hover:translate-x-0.5">
@@ -110,7 +110,7 @@ function JobCard({ job, onApply }) {
               <button
                 type="button"
                 onClick={() => onApply(job.id)}
-                className="mt-8 inline-flex items-center gap-2 type-button text-neutral-900 underline decoration-neutral-400 underline-offset-[6px] transition-colors hover:decoration-neutral-900"
+                className="mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-neutral-900 underline decoration-neutral-400 underline-offset-[6px] transition-colors hover:decoration-neutral-900"
               >
                 Apply for this role
                 <ArrowRight className="h-4 w-4" aria-hidden />
@@ -148,7 +148,7 @@ export default function JobList({ jobs, onApply }) {
         <button
           type="button"
           onClick={() => onApply("general")}
-          className="group mt-7 inline-flex items-center gap-3 rounded-md bg-black py-2.5 pl-5 pr-2.5 type-button text-white transition-colors duration-300 hover:bg-neutral-800"
+          className="group mt-7 inline-flex items-center gap-3 rounded-md bg-black py-2.5 pl-5 pr-2.5 text-[15px] font-semibold text-white transition-colors duration-300 hover:bg-neutral-800"
         >
           Submit Your CV
           <span className="flex h-7 w-7 items-center justify-center rounded-full bg-neutral-700 transition-transform duration-300 group-hover:translate-x-0.5">

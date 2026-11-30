@@ -560,7 +560,7 @@ export default function CareerForm({ jobs, selectedJobId, onSelectedJobChange })
               <button
                 type="submit"
                 disabled={loading}
-                className="group inline-flex items-center gap-3 rounded-full bg-black py-2.5 pl-6 pr-2.5 type-button text-white transition-colors duration-300 hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-60"
+                className="group inline-flex items-center gap-3 rounded-full bg-black py-2.5 pl-6 pr-2.5 text-[15px] font-semibold text-white transition-colors duration-300 hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {loading ? "Submitting..." : "Submit Application"}
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-neutral-700 transition-transform duration-300 group-hover:translate-x-0.5">

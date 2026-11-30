@@ -57,7 +57,7 @@ export function BreadcrumbBanner({
         </nav>
 
         {/* Title */}
-        <Heading className="type-title">
+        <Heading className="text-3xl font-bold md:text-5xl lg:text-4xl">
           {title}
         </Heading>
       </div>

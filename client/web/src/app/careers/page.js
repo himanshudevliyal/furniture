@@ -53,7 +53,7 @@ const reasons = [
 ];
 
 const arrowButton =
-  "group inline-flex items-center gap-3 rounded-md bg-black py-2.5 pl-5 pr-2.5 type-button text-white transition-colors duration-300 hover:bg-neutral-800";
+  "group inline-flex items-center gap-3 rounded-md bg-black py-2.5 pl-5 pr-2.5 text-[15px] font-semibold text-white transition-colors duration-300 hover:bg-neutral-800";
 
 export default async function CareersPage() {
   const jobs = await getActiveJobs();
@@ -119,7 +119,7 @@ export default async function CareersPage() {
                 </a>
                 <a
                   href="#apply"
-                  className="type-button text-neutral-900 underline decoration-neutral-400 underline-offset-[6px] transition-colors hover:decoration-neutral-900"
+                  className="text-[15px] font-semibold text-neutral-900 underline decoration-neutral-400 underline-offset-[6px] transition-colors hover:decoration-neutral-900"
                 >
                   Submit your CV
                 </a>

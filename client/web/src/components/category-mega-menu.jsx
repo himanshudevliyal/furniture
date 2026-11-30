@@ -79,7 +79,7 @@ export default function CategoryMegaMenu({
             ))}
           </div>
         ) : categories.length === 0 ? (
-          <p className="type-body text-neutral-600">
+          <p className="text-[16px] text-neutral-600">
             No categories available.
           </p>
         ) : (
@@ -97,7 +97,7 @@ export default function CategoryMegaMenu({
                   <Link
                     href={categoryHref(category)}
                     onClick={onNavigate}
-                    className="block type-menu-heading text-[#33322f] transition-colors hover:text-neutral-600"
+                    className="block text-[20px] font-medium leading-snug text-[#33322f] transition-colors hover:text-neutral-600 min-[1401px]:text-[24px]"
                   >
                     {category.title}
                   </Link>
@@ -109,7 +109,7 @@ export default function CategoryMegaMenu({
                           <Link
                             href={subCategoryHref(category, sub)}
                             onClick={onNavigate}
-                            className="block type-menu-link text-[#33322f] transition-colors hover:text-black"
+                            className="block text-[16px] font-normal leading-[30px] text-[#33322f] transition-colors hover:text-black"
                           >
                             {subCategoryLabel(sub)}
                           </Link>

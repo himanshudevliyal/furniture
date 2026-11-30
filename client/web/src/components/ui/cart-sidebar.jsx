@@ -35,7 +35,7 @@ export default function CartSidebar() {
     >
       <SheetContent className="w-full sm:w-[400px] z-[99999] flex flex-col p-4 bg-white">
         <SheetHeader className="mb-4 border-b pb-2">
-          <SheetTitle className="type-heading">Your Cart</SheetTitle>
+          <SheetTitle className="text-xl font-bold">Your Cart</SheetTitle>
         </SheetHeader>
 
         {/* =========================
