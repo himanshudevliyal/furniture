@@ -32,6 +32,9 @@ export default function CategoryFilter({ placeholder = "Select Category" }) {
       params.set("category", value);
     }
 
+    // The old sub category may belong to a different category
+    params.delete("sub_category");
+
     // Pagination reset
     params.delete("page");
 
@@ -73,8 +76,12 @@ export function SubCategoryFilter({
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const { data: subCategories = [], isLoading } =
-    useFormattedSubCategories();
+  // Only the sub categories of the selected category (all of them when no
+  // category is picked)
+  const selectedCategory = searchParams.get("category");
+  const { data: subCategories = [], isLoading } = useFormattedSubCategories(
+    selectedCategory ? `category_id=${selectedCategory}` : "",
+  );
 
   // Backend reads this as `sub_category` (underscore, not hyphen)
   const selectedSubCategory =

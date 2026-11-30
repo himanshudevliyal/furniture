@@ -16,7 +16,7 @@ export default function QueryDetails({ id }) {
   );
 
   return (
-    <div className="max-w-3xl">
+    <div className="mt-6 max-w-4xl">
       <QueryView
         id={id}
         onDelete={() => setIsDeleteOpen(true)}
