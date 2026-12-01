@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, MessageSquareQuote } from "lucide-react";
+import { ChevronDown, Menu, MessageSquareQuote, X } from "lucide-react";
 
 import {
   Sheet,
@@ -23,15 +23,15 @@ import {
 const rowClass =
   "flex w-full items-center justify-between py-4 text-left text-[17px] font-medium tracking-[0.02em] text-neutral-900 transition-colors hover:text-neutral-600";
 
-const STAGGER_START = 120; // ms, after the panel has started moving
-const STAGGER_STEP = 45; // ms between rows
+const STAGGER_START = 0; // ms, after the panel has started moving
+const STAGGER_STEP = 0; // ms between rows
 const staggerClass =
-  "animate-in fade-in-0 slide-in-from-left-3 fill-mode-both duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:animate-none";
+  "motion-reduce:animate-none";
 
 function Collapse({ open, children }) {
   return (
     <div
-      className={`grid transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+      className={`grid transition-[grid-template-rows,opacity] duration-500 ease-in-out motion-reduce:transition-none ${
         open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
       }`}
     >
@@ -55,7 +55,7 @@ function ProductsAccordion({ categories, onNavigate }) {
         Products
         <ChevronDown
           aria-hidden="true"
-          className={`h-4 w-4 transition-transform duration-300 ${
+          className={`h-4 w-4 transition-transform duration-500 ease-in-out ${
             open ? "rotate-180" : ""
           }`}
         />
@@ -90,7 +90,7 @@ function ProductsAccordion({ categories, onNavigate }) {
                     >
                       <ChevronDown
                         aria-hidden="true"
-                        className={`h-4 w-4 transition-transform duration-300 ${
+                        className={`h-4 w-4 transition-transform duration-500 ease-in-out ${
                           isOpen ? "rotate-180" : ""
                         }`}
                       />
@@ -139,7 +139,7 @@ function LinkAccordion({ link, onNavigate }) {
         {link.label}
         <ChevronDown
           aria-hidden="true"
-          className={`h-4 w-4 transition-transform duration-300 ${
+          className={`h-4 w-4 transition-transform duration-500 ease-in-out ${
             open ? "rotate-180" : ""
           }`}
         />
@@ -180,18 +180,30 @@ export default function MobileMenu({ categories = [], links = [] }) {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
-        aria-label="Open menu"
-        className="flex h-10 w-10 items-center justify-center rounded-full text-neutral-900 transition-opacity hover:opacity-70 focus:outline-none focus-visible:ring-2 focus-visible:ring-black/40 lg:hidden"
+        aria-label={open ? "Close menu" : "Open menu"}
+        className="relative flex h-10 w-10 items-center justify-center rounded-full text-neutral-900 transition-opacity hover:opacity-70 focus:outline-none focus-visible:ring-2 focus-visible:ring-black/40 lg:hidden"
       >
-        <Menu className="h-6 w-6" strokeWidth={1.75} />
+        {/* Hamburger turns into a cross while the menu is open */}
+        <Menu
+          className={`absolute h-6 w-6 transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none ${
+            open ? "rotate-90 scale-50 opacity-0" : "rotate-0 scale-100 opacity-100"
+          }`}
+          strokeWidth={1.75}
+        />
+        <X
+          className={`absolute h-6 w-6 transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none ${
+            open ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-50 opacity-0"
+          }`}
+          strokeWidth={1.75}
+        />
       </SheetTrigger>
 
       <SheetContent
         side="left"
         // Full-width slide from the edge (not a short nudge + fade). Opening
         // decelerates in; closing is quicker and accelerates out.
-        className="flex w-[88vw] max-w-sm flex-col border-neutral-200 bg-white p-0 text-neutral-900 duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] data-starting-style:opacity-100 data-ending-style:opacity-100 data-ending-style:duration-300 data-ending-style:ease-[cubic-bezier(0.7,0,0.84,0)] data-[side=left]:data-starting-style:-translate-x-full data-[side=left]:data-ending-style:-translate-x-full motion-reduce:transition-none"
-        overlayClassName="bg-black/30 duration-500 ease-out data-ending-style:duration-300"
+        className="flex w-[88vw] max-w-sm flex-col will-change-[transform,opacity] border-neutral-200 bg-white p-0 text-neutral-900 duration-600 ease-out data-ending-style:duration-500 data-ending-style:ease-in data-[side=left]:data-starting-style:-translate-x-full data-[side=left]:data-ending-style:-translate-x-full motion-reduce:transition-none"
+        overlayClassName="bg-black/40 duration-600 ease-out data-ending-style:duration-500 supports-backdrop-filter:backdrop-blur-none"
       >
         <SheetHeader className="border-b border-neutral-200 px-6 py-4 text-left">
           <SheetTitle className="sr-only">Menu</SheetTitle>
@@ -246,7 +258,7 @@ export default function MobileMenu({ categories = [], links = [] }) {
             onClick={close}
             className="group flex w-full items-center justify-center gap-2 rounded-full bg-black px-5 py-3 type-button text-white transition-colors hover:bg-[#E87717] active:bg-[#C9620E]"
           >
-            <MessageSquareQuote aria-hidden="true" className="h-5 w-5 animate-cal-ring [--cal-lift:-22px] group-hover:[animation-duration:1.3s] motion-reduce:animate-none" strokeWidth={2} />
+            <MessageSquareQuote aria-hidden="true" className="h-5 w-5 animate-cal-ring [--cal-lift:-5px] group-hover:[animation-duration:1.3s] motion-reduce:animate-none" strokeWidth={2} />
             Get a Quote
           </Link>
         </div>
