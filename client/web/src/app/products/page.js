@@ -13,10 +13,10 @@ export default function SearchPage(params) {
   return (
     <>
      <BreadcrumbBanner
-            title="Shop"
+            title="Products"
             breadcrumbs={[
               { label: "Home", href: "/" },
-              { label: "Contact", href: "/products" },
+              { label: "Products", href: "/products" },
             ]}
           />
     

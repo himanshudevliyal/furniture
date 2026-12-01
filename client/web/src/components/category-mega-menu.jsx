@@ -61,7 +61,7 @@ export default function CategoryMegaMenu({
       }`}
     >
       <div
-        className={`mx-auto max-h-[calc(100vh-110px)] max-w-[1400px] overflow-y-auto px-10 py-10 [scrollbar-color:#cfcfcf_transparent] [scrollbar-width:thin] transition-[opacity,transform] motion-reduce:transition-none ${
+        className={`mx-auto max-h-[calc(100vh-110px)] max-w-[1400px] overflow-y-auto px-10 py-6 [scrollbar-color:#cfcfcf_transparent] [scrollbar-width:thin] transition-[opacity,transform] motion-reduce:transition-none ${
           open
             ? "translate-y-0 opacity-100 delay-100 duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
             : "-translate-y-2 opacity-0 duration-200 ease-in"
@@ -84,7 +84,7 @@ export default function CategoryMegaMenu({
           </p>
         ) : (
           <div
-            className="grid gap-x-8 gap-y-10"
+            className="grid gap-x-8 gap-y-6"
             style={{
               gridTemplateColumns: "repeat(auto-fill, minmax(210px, 0.5fr))",
             }}
@@ -97,19 +97,19 @@ export default function CategoryMegaMenu({
                   <Link
                     href={categoryHref(category)}
                     onClick={onNavigate}
-                    className="block text-[20px] font-medium leading-snug text-[#33322f] transition-colors hover:text-neutral-600 min-[1401px]:text-[24px]"
+                    className="block text-[20px] font-semibold leading-snug text-[#33322f] transition-colors hover:text-neutral-600 min-[1401px]:text-[22px]"
                   >
                     {category.title}
                   </Link>
 
                   {subs.length > 0 && (
-                    <ul className="mt-6 space-y-1">
+                    <ul className="mt-3">
                       {subs.map((sub) => (
                         <li key={sub.id}>
                           <Link
                             href={subCategoryHref(category, sub)}
                             onClick={onNavigate}
-                            className="block text-[16px] font-normal leading-[30px] text-[#33322f] transition-colors hover:text-black"
+                            className="block text-[16px] font-medium leading-[28px] text-[#33322f] transition-colors hover:text-black"
                           >
                             {subCategoryLabel(sub)}
                           </Link>
@@ -121,6 +121,16 @@ export default function CategoryMegaMenu({
               );
             })}
           </div>
+        )}
+
+        {!loading && categories.length > 0 && (
+          <Link
+            href="/products"
+            onClick={onNavigate}
+            className="mt-5 inline-block text-[16px] font-bold text-[#33322f] transition-colors hover:text-neutral-600"
+          >
+            View All Categories
+          </Link>
         )}
       </div>
     </div>

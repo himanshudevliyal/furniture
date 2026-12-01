@@ -157,6 +157,7 @@ export default function Navbar() {
             <Link
               href="/products"
               onMouseEnter={openMenu}
+              onClick={closeNow}
               onFocus={openMenu}
               aria-haspopup="true"
               aria-expanded={productsOpen}
