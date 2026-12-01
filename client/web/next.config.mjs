@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // The floating dev badge covers bottom-left buttons when testing on a phone
+  devIndicators: false,
   async redirects() {
     return [
       // The cases page is now /projects

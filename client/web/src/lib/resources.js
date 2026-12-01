@@ -35,6 +35,12 @@ export const resourceGroups = [
         size: "23.1 MB",
         image: "/img/resources/natraj-u-box.webp",
       },
+      {
+        title: "Natraj Chair Catalogue",
+        file: "public/docs/1796126854087_natraj-chair-catalogue.pdf",
+        size: "6.2 MB",
+        image: "/img/resources/natraj-chair-catalogue.webp",
+      },
     ],
   },
   {
