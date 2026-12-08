@@ -6,6 +6,12 @@ export const resourceGroups = [
     heading: "Catalogues",
     items: [
       {
+        title: "Workstation Catalogue",
+        file: "public/docs/1796733365836_natraj-workstation-catalogue.pdf",
+        size: "12.7 MB",
+        image: "/img/resources/workstation-catalogue.webp",
+      },
+      {
         title: "VL Series Catalogue",
         file: "public/docs/1793186905778_vl-series-catalogue.pdf",
         size: "13 MB",
@@ -37,8 +43,8 @@ export const resourceGroups = [
       },
       {
         title: "Natraj Chair Catalogue",
-        file: "public/docs/1796197104074_natraj-chair-catalogue.pdf",
-        size: "6.2 MB",
+        file: "public/docs/1796734024938_natraj-chair-catalogue.pdf",
+        size: "7.3 MB",
         image: "/img/resources/natraj-chair-catalogue.webp",
       },
     ],

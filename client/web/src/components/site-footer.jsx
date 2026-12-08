@@ -249,7 +249,7 @@ export default function SiteFooter() {
 
           <div className="hidden h-12 w-px shrink-0 bg-white/15 lg:block" />
 
-          <div className="grid flex-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          <div className="grid flex-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[max-content_max-content_1fr_1fr_1fr] xl:gap-x-8">
 
             {/* Email */}
             <div className="flex items-start gap-3">
@@ -264,7 +264,7 @@ export default function SiteFooter() {
 
                 <a
                   href="mailto:sales@natrajfurniture.com"
-                  className="whitespace-nowrap text-[14px] text-white/70 transition-colors hover:text-white"
+                  className="block text-[14px] [overflow-wrap:anywhere] text-white/70 transition-colors hover:text-white"
                 >
                   sales@natrajfurniture.com
                 </a>
