@@ -13,6 +13,8 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel";
 import { useCart } from "@/hooks/use-cart";
+import PinButton from "@/components/pinboard/pin-button";
+import { resolveFileUrl } from "@/utils/resolve-file-url";
 
 function resolveImage(path) {
   if (!path) return null;
@@ -111,8 +113,10 @@ export default function ProductDetail({ product }) {
               </p>
             )}
 
-            {/* Cart Actions */}
-            <div className="mt-6 flex items-center gap-4">
+            {/* Cart Actions: one row from tablet up; on phones the Pinboard
+                button drops below, as before. */}
+            <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <div className="flex items-center gap-4">
               {/* Quantity */}
               <div className="flex h-12 shrink-0 items-center gap-2 rounded-full border border-neutral-200 bg-white px-3">
                 <button
@@ -142,10 +146,24 @@ export default function ProductDetail({ product }) {
               <Button
                 size="lg"
                 onClick={handleAddToCart}
-                className="h-12 flex-1 rounded-full bg-neutral-900 px-10 type-button uppercase text-white hover:bg-neutral-800"
+                className="h-12 flex-1 rounded-full bg-neutral-900 px-10 type-button uppercase text-white hover:bg-neutral-800 sm:w-48 sm:flex-none sm:px-6"
               >
                 Add to cart
               </Button>
+            </div>
+
+            <PinButton
+              variant="label"
+              className="w-fit"
+              item={{
+                key: `product:${product.id}`,
+                type: "product",
+                title: product.title,
+                subtitle: product.sub_category_title || product.category_title || "Product",
+                image: resolveFileUrl(images[0] || product.thumbnail),
+                href: `/products/${product.slug}`,
+              }}
+            />
             </div>
           </div>
 

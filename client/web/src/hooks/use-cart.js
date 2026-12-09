@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
   setCartItems,
+  patchCartItem as patchCartItemAction,
   addToCart as addToCartAction,
   removeFromCart as removeFromCartAction,
   increaseQuantity as increaseQuantityAction,
@@ -13,42 +13,28 @@ import {
   closeCart as closeCartAction,
   toggleCart as toggleCartAction,
 } from "@/lib/features/slice";
+import { usePersistedSync } from "@/hooks/use-persisted-sync";
 
-const CART_STORAGE_KEY = "cart";
+const selectItems = (state) => state.cart.items;
+const selectHydrated = (state) => state.cart.hydrated;
 
-const readLocalCart = () => {
-  if (typeof window === "undefined") return [];
-  try {
-    const raw = localStorage.getItem(CART_STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
-  } catch {
-    return [];
-  }
-};
+// Mount ONCE (in <CartSidebar />): keeps the cart in step with localStorage
+// and with other open tabs. See hooks/use-persisted-sync.js.
+export function useCartSync() {
+  usePersistedSync({
+    storageKey: "natraj:cart:v1",
+    legacyKey: "cart", // the old un-versioned key: migrated once, then removed
+    selectItems,
+    selectHydrated,
+    setItems: setCartItems,
+  });
+}
 
-const writeLocalCart = (items) => {
-  if (typeof window === "undefined") return;
-  localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
-};
-
-// Single place for all cart logic - localStorage on load, Redux while the
-// app is running, localStorage again on every change. No cart API.
+// Read/write access to the cart for any component. No storage work in here.
 export function useCart() {
   const dispatch = useDispatch();
-  const items = useSelector((state) => state.cart.items);
+  const items = useSelector(selectItems);
   const isCartOpen = useSelector((state) => state.cart.isCartOpen);
-  const isHydrated = useRef(false);
-
-  // localStorage -> Redux (once, on first mount)
-  useEffect(() => {
-    dispatch(setCartItems(readLocalCart()));
-    isHydrated.current = true;
-  }, [dispatch]);
-
-  // Redux -> localStorage (every change, after hydration)
-  useEffect(() => {
-    if (isHydrated.current) writeLocalCart(items);
-  }, [items]);
 
   const addToCart = (product, quantity = 1) => {
     dispatch(addToCartAction({ product, quantity }));
@@ -62,6 +48,8 @@ export function useCart() {
   const openCart = () => dispatch(openCartAction());
   const closeCart = () => dispatch(closeCartAction());
   const toggleCart = () => dispatch(toggleCartAction());
+  const patchCartItem = (id, changes) =>
+    dispatch(patchCartItemAction({ id, changes }));
 
   const cartCount = items.reduce((sum, i) => sum + (i.quantity || 0), 0);
 
@@ -83,6 +71,7 @@ export function useCart() {
     openCart,
     closeCart,
     toggleCart,
+    patchCartItem,
     cartCount,
     subtotal,
   };

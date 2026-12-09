@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 
 import Recaptcha, { RECAPTCHA_MESSAGE, recaptchaEnabled } from "./recaptcha";
+import { trackQuoteConversion } from "@/lib/ads";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -114,6 +115,7 @@ export default function ProjectQuoteForm({ category, onSuccess }) {
       }
 
       reset();
+      trackQuoteConversion();
       setSubmitted(true);
       onSuccess?.();
     } catch (error) {

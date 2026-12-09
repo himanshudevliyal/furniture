@@ -5,6 +5,7 @@ import {
   FileQuestion,
   FileText,
   LayoutDashboard,
+  Pin,
   User,
   Users,
 } from "lucide-react";
@@ -146,6 +147,27 @@ export const sidebarData = [
       {
         title: "Edit",
         url: "/product-inquiries/:id/edit",
+        roles: [ROLES.ADMIN],
+        isVisible: false,
+      },
+    ],
+  },
+  {
+    title: "Pinboard Inquiries",
+    url: "/pinboard-inquiries?page=1&limit=10",
+    icon: Pin,
+    roles: [ROLES.ADMIN],
+    isVisible: true,
+    items: [
+      {
+        title: "View",
+        url: "/pinboard-inquiries/:id",
+        roles: [ROLES.ADMIN],
+        isVisible: false,
+      },
+      {
+        title: "Edit",
+        url: "/pinboard-inquiries/:id/edit",
         roles: [ROLES.ADMIN],
         isVisible: false,
       },

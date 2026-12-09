@@ -19,6 +19,7 @@ import { createProductInquiry } from "@/services/product-inquiry-service";
 import { handleError } from "@/lib/handle-error-toast";
 import config from "@/config";
 import Recaptcha, { RECAPTCHA_MESSAGE, recaptchaEnabled } from "@/components/form/recaptcha";
+import { trackQuoteConversion } from "@/lib/ads";
 
 // Matches the existing backend product-inquiry validation schema exactly.
 const inquirySchema = z.object({
@@ -69,6 +70,7 @@ export default function CheckoutPage() {
       // Only clear the cart AFTER a successful submission.
       clearCart();
       reset();
+      trackQuoteConversion();
     },
     onError: (error) => handleError(error, "Failed to submit inquiry"),
     // A token works only once.

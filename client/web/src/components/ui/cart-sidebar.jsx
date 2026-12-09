@@ -10,7 +10,8 @@ import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { Trash, Minus, Plus, Package } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useCart } from "@/hooks/use-cart";
+import { useCart, useCartSync } from "@/hooks/use-cart";
+import { useRefreshProducts } from "@/hooks/use-refresh-products";
 import config from "@/config";
 
 export default function CartSidebar() {
@@ -24,7 +25,27 @@ export default function CartSidebar() {
     subtotal,
     closeCart,
     toggleCart,
+    removeFromCart: removeItem,
+    patchCartItem,
   } = useCart();
+
+  // The one place that syncs the cart with localStorage and other tabs.
+  useCartSync();
+
+  // On open: drop deleted products, refresh names and photos.
+  useRefreshProducts({
+    scope: "cart",
+    isOpen: isCartOpen,
+    items: cartItems,
+    toRef: (item) => ({ slug: item.slug }),
+    onGone: (item) => removeItem(item.id),
+    onUpdate: (item, product) =>
+      patchCartItem(item.id, {
+        title: product.title,
+        slug: product.slug,
+        image: product.hero?.images?.[0] || product.thumbnail || item.image,
+      }),
+  });
 
   const hasPricing = cartItems.some((item) => item.price);
 

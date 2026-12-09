@@ -57,6 +57,7 @@ const constants = {
     CONTACT_INQUIRY_TABLE: "contact_inquiries",
     QUERY_TABLE: "queries",
     PRODUCT_INQUIRY_TABLE: "product_inquiries",
+    PINBOARD_INQUIRY_TABLE: "pinboard_inquiries",
     PROJECT_QUOTE_TABLE: "project_quotes",
     APPOINTMENT_TABLE: "appointments",
     APPOINTMENT_SLOT_BLOCK_TABLE: "appointment_slot_blocks",

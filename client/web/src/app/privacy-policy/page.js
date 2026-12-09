@@ -20,11 +20,12 @@ const sections = [
       "We collect only the information we need to respond to you and serve you well. Depending on how you use our website, this may include:",
       {
         list: [
-          "Contact details: your name, email address, phone number, company name and city, shared through our contact, enquiry and project quote forms.",
+          "Contact details: your name, email address, phone number, company name and city, shared through our contact, enquiry, project quote and Pinboard forms.",
+          "Pinboard and cart: the products and project photos you pin or add to your cart. These are kept in your own browser until you choose to send them to us.",
           "Account details: your name, email address, phone number and password when you sign up. Passwords are stored in encrypted form and are never visible to our staff.",
           "Order details: billing and delivery addresses, GST number (if provided), products ordered and order history.",
           "Job applications: your CV and the details you provide when applying through our Careers page.",
-          "Technical information: your IP address, browser type, device information and the pages you visit, collected automatically when you browse our website.",
+          "Technical information: your IP address, browser type, device information and the pages you visit, collected automatically when you browse our website, including through analytics and advertising tools such as Google Analytics and Google Ads.",
         ],
       },
       "We do not collect or store your card, UPI or net banking details. Payments are processed directly by our payment partner, as described below.",
@@ -60,6 +61,7 @@ const sections = [
     heading: "Cookies",
     body: [
       "Cookies are small files stored on your device. We use essential cookies to keep you signed in to your account, remember your cart and keep our website secure. These cookies are necessary for the website to work properly.",
+      "We also use analytics and advertising cookies, set by Google Analytics and Google Ads. They help us understand how visitors use our website and measure whether our advertisements lead to enquiries or quote requests, for example when a quote request is submitted. These cookies are not needed for the website to work and do not tell us who you are. Your cart and Pinboard are saved in your browser's local storage on your own device.",
       "You can block or delete cookies through your browser settings, but some parts of the website, such as signing in and checkout, may not work without them.",
     ],
   },
@@ -73,6 +75,7 @@ const sections = [
           "Delivery, logistics and installation partners, to deliver and set up your order.",
           "Our payment gateway partner, to process your payment.",
           "Service providers who host our website, store data or send emails on our behalf, under obligations to keep your data confidential.",
+          "Analytics and advertising providers, such as Google, which receive anonymous usage and conversion data to measure website visits and advertising performance.",
           "Government or law enforcement authorities, where we are required to do so by law.",
         ],
       },

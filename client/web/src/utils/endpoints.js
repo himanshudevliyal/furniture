@@ -20,5 +20,6 @@ export const endpoints = {
   stories: { getAll: "/stories" },
   users: { getAll: "/users" },
   productInquiries: { getAll: "/product-inquiries" },
+  pinboardInquiries: { getAll: "/pinboard-inquiries" },
   blogs: { getAll: "/blogs" },
 };

@@ -4,11 +4,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronDown, MessageSquareQuote, Search, ShoppingBag } from "lucide-react";
+import { ChevronDown, MessageSquareQuote, Pin, Search, ShoppingBag } from "lucide-react";
 import MobileMenu from "@/components/mobile-menu";
 import CategoryMegaMenu from "@/components/category-mega-menu";
 import { useCategories } from "@/hooks/use-categories";
 import { useCart } from "@/hooks/use-cart";
+import { usePinboard } from "@/hooks/use-pinboard";
 import SearchBar from "./search-bar";
 function IconBadge({ count }) {
   if (count === undefined || count === null) return null;
@@ -37,14 +38,14 @@ function IconButton({ label, children, badge, className = "", onClick }) {
 
 // Nav links shown after "Products"
 const navLinks = [
-  { label: "Our Clients", href: "/clients" },
-  { label: "Solution", href: "/solution" },
   { label: "Projects", href: "/projects" },
   {
     label: "About",
     href: "/about",
     children: [
       { label: "About Us", href: "/about" },
+      { label: "Our Clients", href: "/clients" },
+      { label: "Solution", href: "/solution" },
       { label: "Workshop", href: "/workshop" },
       { label: "Showroom", href: "/showroom" },
       { label: "Quality", href: "/quality" },
@@ -63,7 +64,7 @@ const navLinks = [
 ];
 
 const linkClass =
-  "flex items-center gap-1 whitespace-nowrap text-[15px] font-medium text-neutral-900 transition-colors hover:text-black xl:text-[16px]";
+  "flex items-center gap-1 whitespace-nowrap text-[15px] font-medium tracking-[0.01em] text-neutral-900 transition-colors hover:text-black xl:text-[16px]";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -72,6 +73,7 @@ export default function Navbar() {
   const { data: categoriesData, isLoading: categoriesLoading } =
     useCategories();
   const { cartCount, toggleCart } = useCart();
+  const { pinCount, openPinboard } = usePinboard();
   const [searchOpen, setSearchOpen] = useState(false);
 
   // fetchCategories() already unwraps `{ status, data }`
@@ -127,7 +129,7 @@ export default function Navbar() {
       onMouseLeave={scheduleClose}
       className="sticky  relative inset-x-0 top-0 z-[9999] w-full border-b border-neutral-200 bg-white text-neutral-900"
     >
-      <div className="mx-auto flex h-[64px] w-full max-w-[1600px] items-center justify-between gap-4 px-5 md:h-[76px] md:px-10">
+      <div className="mx-auto flex h-[68px] w-full max-w-[1600px] items-center justify-between gap-4 px-5 md:h-[92px] md:px-12 xl:px-16">
         {/* LEFT — hamburger (mobile/tablet) + logo */}
         <div className="flex shrink-0 pt-2 pb-1 items-center gap-3">
 
@@ -148,10 +150,10 @@ export default function Navbar() {
         </div>
 
         {/* RIGHT — nav links + CTA + icons */}
-        <div className="flex min-w-0 items-center gap-4 xl:gap-8">
+        <div className="flex min-w-0 items-center gap-5 xl:gap-10">
           <nav
             aria-label="Main"
-            className="hidden items-center gap-5 lg:flex xl:gap-10"
+            className="hidden items-center gap-7 lg:flex xl:gap-12"
           >
             {/* PRODUCTS — hover opens the mega menu */}
             <Link
@@ -260,6 +262,18 @@ export default function Navbar() {
          <IconButton label="Search" onClick={() => setSearchOpen((v) => !v)}>
   <Search aria-hidden="true" className="h-[19px] w-[19px] shrink-0" strokeWidth={1.5} />
 </IconButton>
+
+            <IconButton
+              label="Pinboard"
+              badge={pinCount > 0 ? pinCount : undefined}
+              onClick={openPinboard}
+            >
+              <Pin
+                aria-hidden="true"
+                className="h-[19px] w-[19px] shrink-0"
+                strokeWidth={1.5}
+              />
+            </IconButton>
 
             <IconButton
               label="Cart"

@@ -23,6 +23,7 @@ export const endpoints = {
   subCategories: { getAll: "/sub-categories" },
   queries: { getAll: "/queries" },
   productInquiries: { getAll: "/product-inquiries" },
+  pinboardInquiries: { getAll: "/pinboard-inquiries" },
   projectQuotes: { getAll: "/project-quotes" },
   appointments: {
     getAll: "/appointments",

@@ -5,6 +5,7 @@ import { createSlice } from "@reduxjs/toolkit";
 const initialState = {
   items: [], // [{ id, slug, title, image, price, pack_size, quantity }]
   isCartOpen: false,
+  hydrated: false, // true once localStorage has been loaded
 };
 
 export const cartSlice = createSlice({
@@ -14,6 +15,14 @@ export const cartSlice = createSlice({
     // Hydrate from localStorage on app load
     setCartItems: (state, action) => {
       state.items = action.payload || [];
+      state.hydrated = true;
+    },
+
+    // Update details of one item (name / photo refreshed from the server)
+    patchCartItem: (state, action) => {
+      const { id, changes } = action.payload;
+      const item = state.items.find((i) => i.id === id);
+      if (item) Object.assign(item, changes);
     },
 
     // Add new item, or bump quantity if it's already in the cart
@@ -62,6 +71,7 @@ export const cartSlice = createSlice({
 
 export const {
   setCartItems,
+  patchCartItem,
   addToCart,
   removeFromCart,
   increaseQuantity,

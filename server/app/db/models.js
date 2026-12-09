@@ -11,6 +11,7 @@ import categoryModel from "./models/category.model.js";
 import subCategoryModel from "./models/sub-category.model.js";
 import queryModel from "./models/query.model.js";
 import productInquiryModel from "./models/product-inquiry.model.js";
+import pinboardInquiryModel from "./models/pinboard-inquiry.model.js";
 import projectQuoteModel from "./models/project-quote.model.js";
 import appointmentModel from "./models/appointment.model.js";
 import appointmentSlotBlockModel from "./models/appointment-slot-block.model.js";
@@ -32,6 +33,7 @@ export default {
   InventoryModel: inventoryModel,
   QueryModel: queryModel,
   ProductInquiryModel: productInquiryModel,
+  PinboardInquiryModel: pinboardInquiryModel,
   ProjectQuoteModel: projectQuoteModel,
   AppointmentModel: appointmentModel,
   AppointmentSlotBlockModel: appointmentSlotBlockModel,

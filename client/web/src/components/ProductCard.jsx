@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 import { resolveFileUrl } from "@/utils/resolve-file-url";
+import PinButton from "@/components/pinboard/pin-button";
 
 // Uploads are saved as "<timestamp>_<original-name>", so the same photo
 // uploaded twice (thumbnail + hero) differs only by the timestamp prefix.
@@ -48,6 +49,18 @@ export default function ProductCard({ product }) {
     >
       {/* Image */}
       <div className="relative aspect-square w-full overflow-hidden bg-neutral-100">
+        <PinButton
+          item={{
+            key: `product:${product.id}`,
+            type: "product",
+            title: product.title,
+            subtitle: product.sub_category_title || product.category_title || "Product",
+            image: imageSrc,
+            href: `/products/${product.slug}`,
+          }}
+          className="absolute right-3 top-3 z-10"
+        />
+
         {imageSrc ? (
           <>
             <Image

@@ -8,6 +8,7 @@ import QueryProvider from "@/providers/query-client-provider";
 import { NuqsProvider } from "@/providers/nuqs-provider";
 import ProductProvider from "@/providers/product-povider";
 import CartSidebar from "@/components/ui/cart-sidebar";
+import PinboardSidebar from "@/components/pinboard/pinboard-sidebar";
 import { Toaster } from "sonner";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import FloatingCta from "@/components/cta";
@@ -66,6 +67,7 @@ export default function RootLayout({ children }) {
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  gtag('config', 'AW-11432116389');
 `,
           }}
         />
@@ -84,6 +86,7 @@ export default function RootLayout({ children }) {
             <SiteFooter />
             <FloatingCta />
             <CartSidebar />
+            <PinboardSidebar />
             <Toaster position="top-center" />
           </NuqsProvider>
         </QueryProvider>

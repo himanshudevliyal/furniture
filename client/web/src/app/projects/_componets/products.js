@@ -8,6 +8,7 @@ import { ArrowDown, Expand } from "lucide-react";
 
 import { Section } from "@/components/layout/section";
 import Heading from "@/components/layout/heading";
+import PinButton from "@/components/pinboard/pin-button";
 
 const ALL = "all";
 const PAGE_SIZE = 24;
@@ -128,7 +129,7 @@ export default function ProjectsGrid({ categories = [], initialCategory }) {
             {shown.map((project, index) => (
               <li
                 key={project.image}
-                className="animate-in fade-in-0 slide-in-from-bottom-2 fill-mode-both duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:animate-none"
+                className="relative animate-in fade-in-0 slide-in-from-bottom-2 fill-mode-both duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:animate-none"
                 style={{ animationDelay: `${(index % PAGE_SIZE) * 30}ms` }}
               >
                 <a
@@ -158,6 +159,17 @@ export default function ProjectsGrid({ categories = [], initialCategory }) {
                     </span>
                   </div>
                 </a>
+                <PinButton
+                  item={{
+                    key: `project:${project.image}`,
+                    type: "project",
+                    title: project.title,
+                    subtitle: project.subtitle,
+                    image: project.image,
+                    href: "/projects",
+                  }}
+                  className="absolute right-3 top-3 z-10"
+                />
               </li>
             ))}
           </ul>
